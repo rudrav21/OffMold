@@ -90,3 +90,10 @@ The SVG checker requires Python packages `numpy` and `Pillow`, plus either `rsvg
 MIT. See [LICENSE](LICENSE).
 
 Made by ILikeParatha.
+
+## Credits & Licenses
+
+- Built by **ILikeParatha** (combining `antisloppy` with two MIT-licensed open-source skills):
+  - [antialgorithm](https://github.com/mankidev/antialgorithm) by **mankidev** (MIT License)
+  - `design-taste-frontend` (`taste-skill`) by **Leon Lin (@Leonxlnx)** (MIT License)
+- See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for full third-party license notices.
