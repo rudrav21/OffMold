@@ -27,6 +27,18 @@
 
 ---
 
+## Before vs. After (Visual Proof)
+
+Same brief (*"Build a promo site for an AI agent skill"*). Plain prompt default on the left vs. `/offmold` on the right:
+
+<p align="center">
+  <a href="https://off-mold.vercel.app">
+    <img src="assets/before-after.png" alt="Side-by-side comparison: plain prompt default vs. offmold output" width="100%" />
+  </a>
+</p>
+
+---
+
 ## Build a Project Brief (`.zip` Export)
 
 Stop typing messy one-line prompts. Open the **[Brief Builder & Goal Decider](https://off-mold.vercel.app/#brief)** to configure everything visually in 5 steps:
