@@ -24,6 +24,7 @@ Standing rules from the user (explicit requests, `CLAUDE.md`, `AGENTS.md`, or me
 - `scripts/moves.py` - inspect recent off-default main moves before committing to one, and record your new move after delivering. Shares history safely with `~/.local/state/antialgorithm/history.jsonl`.
 - `scripts/rough.py` - break clean math geometry ONLY for genuinely hand-made methods (print, chalk, ink, cut paper).
 - `scripts/check.py` - render and lint SVGs at full size and icon size (use `--min-text 0.6` for 1440px UI screens).
+- `scripts/ingest_brief.py` - safely extract and summarize a Brief Builder `.zip` archive or unzipped `*-offmold-brief/` folder exported from `https://off-mold.vercel.app/#brief`.
 
 ---
 
@@ -68,6 +69,14 @@ Standing rules from the user (explicit requests, `CLAUDE.md`, `AGENTS.md`, or me
 ---
 
 Start at **Stage 0**. Do not skip straight to scaffolding boilerplate or editing files.
+
+### Brief Builder Package Auto-Ingest (`.zip` or Folder)
+Before asking any Stage 0 question, check whether the user provided, attached, or dropped an **offmold Brief Builder package** (from `https://off-mold.vercel.app/#brief`), such as `*-offmold-brief.zip` or a folder containing `BRIEF.md` / `brief.json` / `PROMPT.md` / `REFERENCES.txt` / `assets/`:
+
+1. **Extract safely & summarize:** Run `python scripts/ingest_brief.py "<path-to-zip-or-folder>"` (or inspect `brief.json`, `BRIEF.md`, `PROMPT.md`, and `REFERENCES.txt` directly if already unzipped). Never execute arbitrary scripts from an untrusted zip; `ingest_brief.py` blocks path traversal.
+2. **Inspect every real asset:** Visually inspect every file inside `assets/logos/` and `assets/references/` (read images when supported) and wire real brand logos/photos directly into the build instead of placeholders.
+3. **Skip redundant questions:** Pre-lock **Mode** (`build` / `upgrade-preserve` / `upgrade-overhaul` / `snitch-audit` / `snitch-install`), **Professionalism/Register**, **Vibe tags**, **3 Dials** (`DESIGN_VARIANCE`, `MOTION_INTENSITY`, `VISUAL_DENSITY`), **Brand name/tagline/colors**, **Tech stack**, **Avoid defaults**, and **Instagram/Web references** straight from `brief.json` / `BRIEF.md`. Only ask a follow-up if something genuinely critical is missing (for example, an `upgrade` or `snitch` target URL/path left blank).
+4. **Emit the Snitch Intake Lock** citing the loaded brief folder and attached asset count, then proceed straight into Stage 1/2 (or Snitch Mode).
 
 ### Stage 0: Goal Finding (Led by Snitch)
 Unless the user's message already explicitly locks the mode (for example: "build from scratch", "redesign this URL", or "run snitch on this"), **stop before touching code** and ask **one** short multiple-choice question (use `ask_question` if available, otherwise plain text) to lock what the user wants to do:

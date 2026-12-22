@@ -2,7 +2,8 @@
 
 offmold is an agent skill for making distinctive, carefully engineered websites and brand systems. It combines anti-default creative direction, bespoke web engineering, and production-level craft checks.
 
-See the live showcase: https://off-mold.vercel.app
+See the live showcase: https://off-mold.vercel.app  
+Build a project brief zip: https://off-mold.vercel.app/#brief
 
 ## What it does
 
@@ -22,6 +23,7 @@ offmold/
 └── scripts/
     ├── check.py
     ├── history.py
+    ├── ingest_brief.py
     ├── moves.py
     ├── rough.py
     └── seed.py
@@ -36,6 +38,7 @@ offmold/
 - `scripts/history.py`: shared JSONL history helper used by the seed and move tools.
 - `scripts/rough.py`: introduces controlled irregularity into clean SVG geometry.
 - `scripts/check.py`: renders SVGs at full size and 64px, then checks common visual and text issues.
+- `scripts/ingest_brief.py`: safely extracts and summarizes a `*-offmold-brief.zip` package or folder exported from the Brief Builder.
 
 ## Install
 
@@ -81,6 +84,9 @@ python scripts/moves.py show --last 12
 
 # Render and inspect an SVG, including the 64px check
 python scripts/check.py path/to/design.svg
+
+# Extract and summarize a Brief Builder zip package or folder
+python scripts/ingest_brief.py path/to/project-offmold-brief.zip
 ```
 
 The SVG checker requires Python packages `numpy` and `Pillow`, plus either `rsvg-convert` or `cairosvg` with a working Cairo library.
